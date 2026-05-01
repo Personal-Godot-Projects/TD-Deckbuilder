@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://53188mkrwowh"]
+
+[ext_resource type="PackedScene" uid="uid://b4pnou23mjirp" path="res://Scenes/Enemies/base_enemy.tscn" id="1_5wk1x"]
+[ext_resource type="Texture2D" uid="uid://cduwe40010uq" path="res://Assets/Slimes/Hats/Viking_Hat.png" id="2_x6h47"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0666j"]
+atlas = ExtResource("2_x6h47")
+region = Rect2(90, 0, 18, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_amjrl"]
+atlas = ExtResource("2_x6h47")
+region = Rect2(0, 0, 18, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1n8hc"]
+atlas = ExtResource("2_x6h47")
+region = Rect2(108, 0, 18, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hlnj6"]
+atlas = ExtResource("2_x6h47")
+region = Rect2(0, 0, 18, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nbmak"]
+atlas = ExtResource("2_x6h47")
+region = Rect2(18, 0, 18, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ixjlx"]
+atlas = ExtResource("2_x6h47")
+region = Rect2(36, 0, 18, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_324xs"]
+atlas = ExtResource("2_x6h47")
+region = Rect2(54, 0, 18, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n4k3q"]
+atlas = ExtResource("2_x6h47")
+region = Rect2(72, 0, 18, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_arhkh"]
+atlas = ExtResource("2_x6h47")
+region = Rect2(90, 0, 18, 25)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2c2uw"]
+animations = [{
+"frames": [],
+"loop": false,
+"name": &"Dead",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0666j")
+}],
+"loop": false,
+"name": &"Hurt",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_amjrl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1n8hc")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hlnj6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nbmak")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ixjlx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_324xs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n4k3q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_arhkh")
+}],
+"loop": true,
+"name": &"Walk",
+"speed": 13.0
+}]
+
+[node name="VikingSlime" unique_id=1748264092 instance=ExtResource("1_5wk1x")]
+
+[node name="HatSprite" parent="." index="6" unique_id=1910772542]
+sprite_frames = SubResource("SpriteFrames_2c2uw")
+animation = &"Walk"
+offset = Vector2(0, -15.5)

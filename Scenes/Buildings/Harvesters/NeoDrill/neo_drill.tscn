@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://c2nutr685a5q8"]
+
+[ext_resource type="PackedScene" uid="uid://7cacqk41op1l" path="res://Scenes/Buildings/Harvesters/harvester_base.tscn" id="1_np3vm"]
+[ext_resource type="Resource" uid="uid://38a46bub1gu6" path="res://Resources/BuildingData/HarvesterData/harvester_data.tres" id="2_jtsso"]
+[ext_resource type="Texture2D" uid="uid://b1pt0l88jdrhr" path="res://Assets/Buildings/Harvesters/Slime_Siphon.png" id="3_procr"]
+[ext_resource type="Texture2D" uid="uid://bol4a1jg6k47h" path="res://Assets/Buildings/Harvesters/Slime_Siphon_Cable_Cover.png" id="4_t7fqd"]
+
+[sub_resource type="Shader" id="Shader_sp83j"]
+code = "shader_type canvas_item;
+
+uniform vec4 clr : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform int type : hint_range(0, 2) = 2;
+uniform float thickness = 1.0;
+
+const vec2[8] DIRECTIONS = {
+	vec2(1.0, 0.0),
+	vec2(0.0, 1.0),
+	vec2(-1.0, 0.0),
+	vec2(0.0, -1.0),
+	vec2(1.0, 1.0),
+	vec2(-1.0, 1.0),
+	vec2(-1.0, -1.0),
+	vec2(1.0, -1.0)
+};
+
+float gtz(float input) { return max(0, sign(input)); }
+// returns 1 if input > 0, else 0
+
+float check(sampler2D tex, vec2 from, vec2 size) {
+	float result = 0.0;
+	for (int i = 0; i < 4 * type; i++) {
+		result += texture(tex, from + DIRECTIONS[i] * size * thickness).a;
+	}
+	return gtz(result);
+}
+
+void fragment() {
+	COLOR = mix(COLOR, clr, max(0, check(TEXTURE, UV, TEXTURE_PIXEL_SIZE) - gtz(COLOR.a)));
+}
+
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t7fqd"]
+resource_local_to_scene = true
+shader = SubResource("Shader_sp83j")
+shader_parameter/clr = Color(1, 0.42745098, 0.101960786, 1)
+shader_parameter/type = 0
+shader_parameter/thickness = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2ndy"]
+atlas = ExtResource("3_procr")
+region = Rect2(374, 0, 34, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mt664"]
+atlas = ExtResource("3_procr")
+region = Rect2(0, 0, 34, 58)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_07gjb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s2ndy")
+}],
+"loop": true,
+"name": &"Damaged",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mt664")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 7.0
+}]
+
+[sub_resource type="Curve" id="Curve_np3vm"]
+_data = [Vector2(0, 0.5842697), 0.0, -0.16624624, 0, 0, Vector2(1, 0), -1.691876, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_jtsso"]
+curve = SubResource("Curve_np3vm")
+
+[sub_resource type="Gradient" id="Gradient_procr"]
+offsets = PackedFloat32Array(0, 0.75630254)
+colors = PackedColorArray(0, 0.7176471, 0.9411765, 1, 0, 0, 0.13333334, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_t7fqd"]
+gradient = SubResource("Gradient_procr")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s2ndy"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(8, 0, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 3.0
+initial_velocity_max = 7.0
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_t7fqd")
+alpha_curve = SubResource("CurveTexture_jtsso")
+
+[node name="NeoDrill" unique_id=2116310630 instance=ExtResource("1_np3vm")]
+data_res = ExtResource("2_jtsso")
+
+[node name="MainSprite" parent="." index="0" unique_id=45933559]
+texture = ExtResource("3_procr")
+offset = Vector2(0, -22)
+hframes = 12
+
+[node name="CableCover" parent="." index="1" unique_id=321972245]
+position = Vector2(0, -40)
+texture = ExtResource("4_t7fqd")
+offset = Vector2(0, 0.5)
+hframes = 12
+
+[node name="AnimatedSprite2D" parent="." index="2" unique_id=2032349675]
+visible = false
+material = SubResource("ShaderMaterial_t7fqd")
+position = Vector2(-1, 0)
+sprite_frames = SubResource("SpriteFrames_07gjb")
+animation = &"Idle"
+offset = Vector2(0, -22)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." index="3" unique_id=1647056460]
+visible = false
+position = Vector2(0, 2)
+lifetime = 3.0
+process_material = SubResource("ParticleProcessMaterial_s2ndy")
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(2102173234) index="0" unique_id=1173917417]
+position = Vector2(0, -20.5)
+
+[node name="Shadow" parent="." index="6" unique_id=682797562]
+position = Vector2(-2, -1)
+
+[node name="CablePos" parent="." index="8" unique_id=1384247696]
+position = Vector2(-1, -35)
+
+[node name="Damaged3" parent="DamagedParticles" parent_id_path=PackedInt32Array(832129031) index="1" unique_id=252297869]
+position = Vector2(0, -37)

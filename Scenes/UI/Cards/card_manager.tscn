@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://qdbvw35jmhbc"]
+
+[ext_resource type="Script" uid="uid://dtojscmo6ilf8" path="res://Scenes/UI/Cards/card_manager.gd" id="1_opa6j"]
+
+[node name="CardManager" type="Control" unique_id=579958141 node_paths=PackedStringArray("card_con", "mouse_area")]
+layout_mode = 3
+anchor_right = 1.013
+anchor_bottom = 1.0
+offset_top = 248.0
+offset_right = -8.320007
+mouse_filter = 2
+script = ExtResource("1_opa6j")
+card_con = NodePath("CardsCon")
+mouse_area = NodePath("MouseArea")
+
+[node name="CardsCon" type="Control" parent="." unique_id=1254518892]
+anchors_preset = 0
+offset_top = 88.0
+offset_right = 640.0
+offset_bottom = 200.0
+mouse_filter = 2
+
+[node name="MouseArea" type="Control" parent="." unique_id=791345628]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 87.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="mouse_entered" from="MouseArea" to="." method="_on_mouse_area_mouse_entered"]
+[connection signal="mouse_exited" from="MouseArea" to="." method="_on_mouse_area_mouse_exited"]

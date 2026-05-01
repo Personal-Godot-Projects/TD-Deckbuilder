@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bccfkcbgl2r6o"]
+
+[ext_resource type="PackedScene" uid="uid://6f5g3gl6e0g7" path="res://Scenes/Buildings/Towers/DeathLaserTower/death_laser_beam.tscn" id="1_rssav"]
+[ext_resource type="Script" uid="uid://dmii45jwprsas" path="res://Scenes/Buildings/Towers/DeathLaserTower/mini_laser_beam.gd" id="2_w8ujy"]
+
+[node name="MiniLaserBeam" unique_id=1275235506 instance=ExtResource("1_rssav")]
+script = ExtResource("2_w8ujy")
+id = 2
+
+[node name="OuterLine" parent="." index="0" unique_id=639455907]
+width = 2.0
+
+[node name="InnerLine" parent="." index="1" unique_id=1947158413]
+width = 1.5

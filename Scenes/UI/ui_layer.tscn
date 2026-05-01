@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dy8qehw2wib04"]
+
+[ext_resource type="Script" uid="uid://dhkea5ub5myg2" path="res://Scenes/UI/ui_layer.gd" id="1_ea338"]
+[ext_resource type="PackedScene" uid="uid://qdbvw35jmhbc" path="res://Scenes/UI/Cards/card_manager.tscn" id="2_crqyx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ea338"]
+bg_color = Color(0.09605456, 0.13841805, 0.17693731, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_64lrw"]
+bg_color = Color(0.30245304, 0.69338197, 0.4259552, 1)
+
+[node name="UILayer" type="CanvasLayer" unique_id=1794313738 node_paths=PackedStringArray("spm_bar", "spm_label", "start_next_wave", "repeat_wave")]
+script = ExtResource("1_ea338")
+spm_bar = NodePath("Control/SPMBar")
+spm_label = NodePath("Control/SPMBar/Label")
+start_next_wave = NodePath("StartNextWave")
+repeat_wave = NodePath("RepeatWave")
+
+[node name="Control" type="Control" parent="." unique_id=1568277361]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="SPMBar" type="ProgressBar" parent="Control" unique_id=1924684279]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = 19.0
+offset_right = 80.0
+offset_bottom = 27.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ea338")
+theme_override_styles/fill = SubResource("StyleBoxFlat_64lrw")
+value = 42.93
+show_percentage = false
+
+[node name="Label" type="Label" parent="Control/SPMBar" unique_id=781735067]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = -14.0
+offset_right = 80.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 10
+text = "SPM: 30"
+horizontal_alignment = 1
+
+[node name="CardManager" parent="Control" unique_id=579958141 instance=ExtResource("2_crqyx")]
+layout_mode = 1
+
+[node name="StartNextWave" type="Button" parent="." unique_id=1801593122]
+offset_left = 544.0
+offset_top = 315.0
+offset_right = 634.0
+offset_bottom = 332.0
+theme_override_font_sizes/font_size = 10
+text = "Next Wave"
+
+[node name="RepeatWave" type="Button" parent="." unique_id=1574913112]
+offset_left = 544.0
+offset_top = 334.0
+offset_right = 634.0
+offset_bottom = 351.0
+theme_override_font_sizes/font_size = 10
+text = "Repeat Wave"
+
+[connection signal="pressed" from="StartNextWave" to="." method="_on_start_next_wave_pressed"]
+[connection signal="pressed" from="RepeatWave" to="." method="_on_repeat_wave_pressed"]

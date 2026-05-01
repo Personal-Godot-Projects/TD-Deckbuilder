@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="WaveBase" format=3 uid="uid://dp22d0t0br7ig"]
+
+[ext_resource type="PackedScene" uid="uid://b4pnou23mjirp" path="res://Scenes/Enemies/base_enemy.tscn" id="1_r22nu"]
+[ext_resource type="Script" uid="uid://gga8ut1rvdoy" path="res://Resources/Waves/wave_base.gd" id="2_tdakj"]
+
+[resource]
+script = ExtResource("2_tdakj")
+enemies = Array[PackedScene]([ExtResource("1_r22nu"), ExtResource("1_r22nu"), ExtResource("1_r22nu"), ExtResource("1_r22nu"), ExtResource("1_r22nu"), ExtResource("1_r22nu"), ExtResource("1_r22nu"), ExtResource("1_r22nu"), ExtResource("1_r22nu"), ExtResource("1_r22nu")])
+respawn_time = Array[float]([0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5])

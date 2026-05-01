@@ -1,0 +1,241 @@
+[gd_scene format=3 uid="uid://u2r1n780mgc8"]
+
+[ext_resource type="PackedScene" uid="uid://du2eh5032rlrw" path="res://Scenes/Buildings/Towers/tower_base.tscn" id="1_7wbvj"]
+[ext_resource type="Texture2D" uid="uid://drg4g4n3katpd" path="res://Assets/Death_Laser_Tower.png" id="2_6rpr8"]
+[ext_resource type="Script" uid="uid://cemxs4kw5lohh" path="res://Scenes/Buildings/Towers/DeathLaserTower/death_laser_tower.gd" id="2_gig30"]
+[ext_resource type="Texture2D" uid="uid://cjnvpr07cqpun" path="res://Assets/Death_Laser_Fire.png" id="3_2ipjl"]
+[ext_resource type="Resource" uid="uid://bmuith7r1bqhf" path="res://Resources/Inheritance/laser_inheritance_scaling.tres" id="3_5lq6i"]
+[ext_resource type="Resource" uid="uid://minskcaat87w" path="res://Resources/BuildingData/TowerData/laser_data.tres" id="4_m4en2"]
+[ext_resource type="Texture2D" uid="uid://ddimjou58sv04" path="res://Assets/Death_Laser_Cable_Cover_Fire.png" id="5_kdn5n"]
+[ext_resource type="Texture2D" uid="uid://c0gtt1sblpa68" path="res://Assets/Death_Laser_Cable_Cover.png" id="5_o8271"]
+
+[sub_resource type="Shader" id="Shader_jd7ro"]
+code = "shader_type canvas_item;
+
+uniform vec4 clr : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform int type : hint_range(0, 2) = 2;
+uniform float thickness = 1.0;
+
+const vec2[8] DIRECTIONS = {
+	vec2(1.0, 0.0),
+	vec2(0.0, 1.0),
+	vec2(-1.0, 0.0),
+	vec2(0.0, -1.0),
+	vec2(1.0, 1.0),
+	vec2(-1.0, 1.0),
+	vec2(-1.0, -1.0),
+	vec2(1.0, -1.0)
+};
+
+float gtz(float input) { return max(0, sign(input)); }
+// returns 1 if input > 0, else 0
+
+float check(sampler2D tex, vec2 from, vec2 size) {
+	float result = 0.0;
+	for (int i = 0; i < 4 * type; i++) {
+		result += texture(tex, from + DIRECTIONS[i] * size * thickness).a;
+	}
+	return gtz(result);
+}
+
+void fragment() {
+	COLOR = mix(COLOR, clr, max(0, check(TEXTURE, UV, TEXTURE_PIXEL_SIZE) - gtz(COLOR.a)));
+}
+
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5lq6i"]
+resource_local_to_scene = true
+shader = SubResource("Shader_jd7ro")
+shader_parameter/clr = Color(1, 0.42745098, 0.101960786, 1)
+shader_parameter/type = 0
+shader_parameter/thickness = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdn5n"]
+atlas = ExtResource("3_2ipjl")
+region = Rect2(76, 0, 38, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5lq6i"]
+atlas = ExtResource("3_2ipjl")
+region = Rect2(114, 0, 38, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4en2"]
+atlas = ExtResource("3_2ipjl")
+region = Rect2(152, 0, 38, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7sib0"]
+atlas = ExtResource("3_2ipjl")
+region = Rect2(190, 0, 38, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rxenk"]
+atlas = ExtResource("3_2ipjl")
+region = Rect2(228, 0, 38, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_srs6h"]
+atlas = ExtResource("2_6rpr8")
+region = Rect2(0, 0, 38, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7svgs"]
+atlas = ExtResource("2_6rpr8")
+region = Rect2(38, 0, 38, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sotnk"]
+atlas = ExtResource("2_6rpr8")
+region = Rect2(76, 0, 38, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8h0b"]
+atlas = ExtResource("2_6rpr8")
+region = Rect2(114, 0, 38, 68)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kdn5n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kdn5n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5lq6i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4en2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7sib0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rxenk")
+}],
+"loop": false,
+"name": &"Fire",
+"speed": 13.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_srs6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7svgs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sotnk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w8h0b")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 2.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bso1f"]
+atlas = ExtResource("5_kdn5n")
+region = Rect2(76, 0, 38, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgvkk"]
+atlas = ExtResource("5_kdn5n")
+region = Rect2(114, 0, 38, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0113"]
+atlas = ExtResource("5_kdn5n")
+region = Rect2(152, 0, 38, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kid3t"]
+atlas = ExtResource("5_kdn5n")
+region = Rect2(190, 0, 38, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jluoh"]
+atlas = ExtResource("5_kdn5n")
+region = Rect2(228, 0, 38, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2gcvu"]
+atlas = ExtResource("5_o8271")
+region = Rect2(0, 0, 38, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8enm"]
+atlas = ExtResource("5_o8271")
+region = Rect2(38, 0, 38, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbbkx"]
+atlas = ExtResource("5_o8271")
+region = Rect2(76, 0, 38, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6f0y"]
+atlas = ExtResource("5_o8271")
+region = Rect2(114, 0, 38, 52)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jluoh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bso1f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pgvkk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0113")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kid3t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jluoh")
+}],
+"loop": false,
+"name": &"Fire",
+"speed": 13.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2gcvu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8enm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mbbkx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f6f0y")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 2.0
+}]
+
+[node name="DeathLaserTower" unique_id=835238287 node_paths=PackedStringArray("spawn") instance=ExtResource("1_7wbvj")]
+script = ExtResource("2_gig30")
+spawn = NodePath("Spawn")
+bullet_id = 1
+i_scaling = ExtResource("3_5lq6i")
+data_res = ExtResource("4_m4en2")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1394814693]
+material = SubResource("ShaderMaterial_5lq6i")
+sprite_frames = SubResource("SpriteFrames_kdn5n")
+animation = &"Fire"
+autoplay = "Idle"
+offset = Vector2(0, -27)
+
+[node name="CableCover" parent="." index="1" unique_id=1725299120]
+sprite_frames = SubResource("SpriteFrames_jluoh")
+animation = &"Fire"
+autoplay = "Idle"
+frame = 4
+frame_progress = 1.0
+offset = Vector2(0, -35)
+
+[node name="CollisionPolygon2D" parent="Area2D" parent_id_path=PackedInt32Array(381541038) index="0" unique_id=605613811]
+polygon = PackedVector2Array(-16, 9, -16, -57, 16, -57, 16, 9)
+
+[node name="Cooldown" parent="." index="3" unique_id=1565982177]
+wait_time = 3.0
+
+[node name="Spawn" type="Marker2D" parent="." index="6" unique_id=2024314082]
+position = Vector2(-0.5, -48.5)
+
+[node name="Shadow" parent="." index="7" unique_id=1526655472]
+position = Vector2(-1, -3)
+
+[node name="CablePos" parent="." index="8" unique_id=604373754]
+position = Vector2(0, -26)

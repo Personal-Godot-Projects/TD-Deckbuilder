@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://cegvmo2cg417m"]
+
+[ext_resource type="Script" uid="uid://d3s2kft5vvm1w" path="res://Resources/BuildingData/TowerData/tower_data.gd" id="1_6o7hd"]
+
+[resource]
+script = ExtResource("1_6o7hd")
+damage = 3
+building_type = "Chrono Engine"
+description = "Rewinds time and stuff"
+tower_range = 2

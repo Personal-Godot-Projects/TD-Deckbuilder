@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b3ufuddhtmqfy"]
+
+[ext_resource type="Script" uid="uid://csbarfn1m2uta" path="res://Scenes/Buildings/Towers/DeathLaserTower/mini_laser_orb.gd" id="1_gxbvx"]
+[ext_resource type="Texture2D" uid="uid://cgkb0nx7isdoo" path="res://Assets/Mini_Laser_Orb.png" id="1_swhb0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gxbvx"]
+radius = 22.210629
+
+[node name="MiniLaserOrb" type="Node2D" unique_id=648388792 node_paths=PackedStringArray("spawn", "cooldown", "death_timer")]
+script = ExtResource("1_gxbvx")
+spawn = NodePath("Spawn")
+cooldown = NodePath("Cooldown")
+death_timer = NodePath("DeathTimer")
+
+[node name="MainSprite" type="Sprite2D" parent="." unique_id=992567645]
+texture = ExtResource("1_swhb0")
+offset = Vector2(0.5, -20)
+
+[node name="Spawn" type="Marker2D" parent="." unique_id=2056558231]
+position = Vector2(0, -20.5)
+
+[node name="Cooldown" type="Timer" parent="." unique_id=2119829200]
+one_shot = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1924676647]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2066472194]
+rotation = -0.47298422
+skew = -0.62482786
+shape = SubResource("CircleShape2D_gxbvx")
+
+[node name="DeathTimer" type="Timer" parent="." unique_id=669182622]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="DeathTimer" to="." method="_on_death_timer_timeout"]

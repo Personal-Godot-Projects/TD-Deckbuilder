@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://du2eh5032rlrw"]
+
+[ext_resource type="Script" uid="uid://cgq7ubnrbxhty" path="res://Scenes/Buildings/Towers/tower_base.gd" id="1_jd7ro"]
+[ext_resource type="Texture2D" uid="uid://u7ydsg36m8sn" path="res://Assets/Tower_Shadow.png" id="2_p1lep"]
+[ext_resource type="PackedScene" uid="uid://upnaoo4wsm8e" path="res://Scenes/Buildings/building_tooltip.tscn" id="3_ybihi"]
+
+[sub_resource type="Shader" id="Shader_jd7ro"]
+code = "shader_type canvas_item;
+
+uniform vec4 clr : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform int type : hint_range(0, 2) = 2;
+uniform float thickness = 1.0;
+
+const vec2[8] DIRECTIONS = {
+	vec2(1.0, 0.0),
+	vec2(0.0, 1.0),
+	vec2(-1.0, 0.0),
+	vec2(0.0, -1.0),
+	vec2(1.0, 1.0),
+	vec2(-1.0, 1.0),
+	vec2(-1.0, -1.0),
+	vec2(1.0, -1.0)
+};
+
+float gtz(float input) { return max(0, sign(input)); }
+// returns 1 if input > 0, else 0
+
+float check(sampler2D tex, vec2 from, vec2 size) {
+	float result = 0.0;
+	for (int i = 0; i < 4 * type; i++) {
+		result += texture(tex, from + DIRECTIONS[i] * size * thickness).a;
+	}
+	return gtz(result);
+}
+
+void fragment() {
+	COLOR = mix(COLOR, clr, max(0, check(TEXTURE, UV, TEXTURE_PIXEL_SIZE) - gtz(COLOR.a)));
+}
+
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5q2xp"]
+resource_local_to_scene = true
+shader = SubResource("Shader_jd7ro")
+shader_parameter/clr = Color(1, 0.42745098, 0.101960786, 1)
+shader_parameter/type = 0
+shader_parameter/thickness = 1.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ukp5"]
+animations = []
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p1lep"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[node name="TowerBase" type="StaticBody2D" unique_id=835238287 node_paths=PackedStringArray("cooldown_timer", "refresh", "sprite", "cable_cover", "cable_pos", "building_tooltip") groups=["Buildings"]]
+z_index = 1
+script = ExtResource("1_jd7ro")
+cooldown_timer = NodePath("Cooldown")
+refresh = NodePath("Refresh")
+sprite = NodePath("Sprite2D")
+cable_cover = NodePath("CableCover")
+cable_pos = NodePath("CablePos")
+building_tooltip = NodePath("BuildingTooltip")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1394814693]
+material = SubResource("ShaderMaterial_5q2xp")
+sprite_frames = SubResource("SpriteFrames_5ukp5")
+animation = &""
+offset = Vector2(0, -17)
+
+[node name="CableCover" type="AnimatedSprite2D" parent="." unique_id=1725299120]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_p1lep")
+animation = &"Idle"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=381541038]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=605613811]
+polygon = PackedVector2Array(-16, 9, -16, -43, 16, -43, 16, 9)
+
+[node name="Cooldown" type="Timer" parent="." unique_id=1565982177]
+
+[node name="Refresh" type="Timer" parent="." unique_id=291525]
+wait_time = 0.3
+one_shot = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=789658549]
+polygon = PackedVector2Array(-10, -3, -1, -7, 1, -7, 10, -3, 10, 3, 1, 7, -1, 7, -10, 3)
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1526655472]
+z_index = -1
+position = Vector2(-0.8750005, 0)
+scale = Vector2(0.9375, 1)
+texture = ExtResource("2_p1lep")
+offset = Vector2(2, 4)
+
+[node name="CablePos" type="Marker2D" parent="." unique_id=604373754]
+
+[node name="BuildingTooltip" parent="." unique_id=1039995316 instance=ExtResource("3_ybihi")]
+offset_left = 16.0
+offset_top = -40.0
+offset_right = 94.0
+offset_bottom = 5.0
+
+[connection signal="animation_finished" from="Sprite2D" to="." method="_on_sprite_2d_animation_finished"]
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
+[connection signal="timeout" from="Cooldown" to="." method="_on_cooldown_timeout"]
+[connection signal="timeout" from="Refresh" to="." method="_on_refresh_timeout"]

@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="InheritanceScaling" format=3 uid="uid://br1gn7cnj6xdx"]
+
+[ext_resource type="Script" uid="uid://bgklm3uho2kyw" path="res://Resources/Inheritance/inheritance_scaling.gd" id="1_bcl4y"]
+
+[resource]
+script = ExtResource("1_bcl4y")

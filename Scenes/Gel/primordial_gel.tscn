@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://brx0mvc7ps8m3"]
+
+[ext_resource type="Script" uid="uid://cq2uls671dif7" path="res://Scenes/Gel/primordial_gel.gd" id="1_3jb5x"]
+[ext_resource type="Texture2D" uid="uid://ol2vs12l20vp" path="res://Assets/Primordal_Gel.png" id="1_mphw2"]
+[ext_resource type="Texture2D" uid="uid://dhip8qyjprof6" path="res://Assets/Gel_Particles.png" id="3_f0b8i"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eb3cl"]
+radius = 3.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3jb5x"]
+atlas = ExtResource("1_mphw2")
+region = Rect2(0, 0, 22, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f0b8i"]
+atlas = ExtResource("1_mphw2")
+region = Rect2(22, 0, 22, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eb3cl"]
+atlas = ExtResource("1_mphw2")
+region = Rect2(44, 0, 22, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4b58x"]
+atlas = ExtResource("1_mphw2")
+region = Rect2(66, 0, 22, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ecuux"]
+atlas = ExtResource("1_mphw2")
+region = Rect2(88, 0, 22, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6l8lo"]
+atlas = ExtResource("1_mphw2")
+region = Rect2(110, 0, 22, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kokr"]
+atlas = ExtResource("1_mphw2")
+region = Rect2(132, 0, 22, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mm7d3"]
+atlas = ExtResource("1_mphw2")
+region = Rect2(154, 0, 22, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q87rx"]
+animations = [{
+"frames": [{
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_3jb5x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f0b8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eb3cl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4b58x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ecuux")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6l8lo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kokr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mm7d3")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f0b8i"]
+radius = 33.02362
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_eb3cl"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_4b58x"]
+_data = [Vector2(0, 1), 0.0, -0.085748054, 0, 0, Vector2(0.9793104, 0.022471905), -3.8014984, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ecuux"]
+curve = SubResource("Curve_4b58x")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mm7d3"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 35.0
+initial_velocity_max = 45.0
+gravity = Vector3(0, 0, 0)
+alpha_curve = SubResource("CurveTexture_ecuux")
+anim_offset_max = 1.0
+
+[node name="PrimordialGel" type="CharacterBody2D" unique_id=111657559 node_paths=PackedStringArray("burst_particles", "animated_sprite_2d")]
+z_index = 1
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_3jb5x")
+burst_particles = NodePath("BurstParticles")
+animated_sprite_2d = NodePath("AnimatedSprite2D")
+
+[node name="BodyShape" type="CollisionShape2D" parent="." unique_id=1251765759]
+visible = false
+shape = SubResource("CircleShape2D_eb3cl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=527037873]
+sprite_frames = SubResource("SpriteFrames_q87rx")
+animation = &"Idle"
+frame_progress = 0.32661873
+
+[node name="MouseArea" type="Area2D" parent="." unique_id=1356644619]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MouseArea" unique_id=1677347874]
+rotation = 0.7120943
+skew = 0.14835298
+shape = SubResource("CircleShape2D_f0b8i")
+
+[node name="BurstParticles" type="GPUParticles2D" parent="." unique_id=1510063311]
+material = SubResource("CanvasItemMaterial_eb3cl")
+emitting = false
+amount = 20
+texture = ExtResource("3_f0b8i")
+lifetime = 0.4
+one_shot = true
+explosiveness = 0.85
+process_material = SubResource("ParticleProcessMaterial_mm7d3")
+
+[connection signal="mouse_entered" from="MouseArea" to="." method="_on_mouse_area_mouse_entered"]

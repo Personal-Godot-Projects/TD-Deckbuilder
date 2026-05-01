@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://484qaydnutkt"]
+
+[ext_resource type="Script" uid="uid://cq6uvdo4t4l78" path="res://Scenes/Buildings/Towers/bullet_base.gd" id="2_kj2f4"]
+
+[node name="BulletBase" type="Node2D" unique_id=864119274 node_paths=PackedStringArray("main_sprite")]
+z_index = 2
+script = ExtResource("2_kj2f4")
+main_sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1850687837]

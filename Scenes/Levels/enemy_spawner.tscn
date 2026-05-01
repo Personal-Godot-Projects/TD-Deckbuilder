@@ -1,0 +1,210 @@
+[gd_scene format=3 uid="uid://bp1r5nkqiy38t"]
+
+[ext_resource type="Script" uid="uid://cy5fwydvpnd25" path="res://Scenes/Levels/enemy_spawner.gd" id="1_ybmrd"]
+[ext_resource type="Texture2D" uid="uid://ddcc2nb8viskr" path="res://Assets/Enemy_Spawn_Effect.png" id="2_1od6i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1od6i"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(0, 46, 32, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3w8p"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(32, 46, 32, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aexk3"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(64, 46, 32, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rdvf"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(96, 46, 32, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pop7s"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(128, 46, 32, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_awi1n"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(160, 46, 32, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0c4d"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(192, 46, 32, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_itbus"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(224, 46, 32, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vre5t"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(256, 46, 32, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrgwp"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(288, 46, 32, 46)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kbygo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1od6i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3w8p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aexk3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rdvf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pop7s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_awi1n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h0c4d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_itbus")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vre5t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nrgwp")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6q7qf"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(0, 0, 32, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbygo"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(32, 0, 32, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ajdgx"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(64, 0, 32, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxq1n"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(96, 0, 32, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wpgxh"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(128, 0, 32, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_48otr"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(160, 0, 32, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5186"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(192, 0, 32, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yw56q"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(224, 0, 32, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5elim"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(256, 0, 32, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fsiyr"]
+atlas = ExtResource("2_1od6i")
+region = Rect2(288, 0, 32, 46)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f1ysu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6q7qf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kbygo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ajdgx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wxq1n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wpgxh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_48otr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h5186")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yw56q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5elim")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fsiyr")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="EnemySpawner" type="Node2D" unique_id=1670838121 node_paths=PackedStringArray("spawn_points", "animation_timer", "back", "front", "spawn_timer") groups=["EnemySpawners"]]
+y_sort_enabled = true
+script = ExtResource("1_ybmrd")
+spawn_points = NodePath("SpawnPoints")
+animation_timer = NodePath("AnimationTimer")
+back = NodePath("Back")
+front = NodePath("Front")
+spawn_timer = NodePath("SpawnTimer")
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=212285364]
+
+[node name="Spawn1" type="Marker2D" parent="SpawnPoints" unique_id=2130992698]
+position = Vector2(0, -7)
+
+[node name="Spawn2" type="Marker2D" parent="SpawnPoints" unique_id=957317360]
+position = Vector2(11, 0)
+
+[node name="Spawn3" type="Marker2D" parent="SpawnPoints" unique_id=1240535035]
+position = Vector2(0, 7)
+
+[node name="Spawn4" type="Marker2D" parent="SpawnPoints" unique_id=2113643274]
+position = Vector2(-11, 0)
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1492805341]
+wait_time = 4.5
+autostart = true
+
+[node name="AnimationTimer" type="Timer" parent="." unique_id=2103015137]
+wait_time = 0.7
+one_shot = true
+autostart = true
+
+[node name="Back" type="AnimatedSprite2D" parent="." unique_id=2077239007]
+visible = false
+z_index = 1
+position = Vector2(0, -12)
+sprite_frames = SubResource("SpriteFrames_kbygo")
+frame_progress = 1.0
+
+[node name="Front" type="AnimatedSprite2D" parent="." unique_id=1794526287]
+visible = false
+z_index = 1
+position = Vector2(0, 12)
+sprite_frames = SubResource("SpriteFrames_f1ysu")
+offset = Vector2(0, -23)
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="AnimationTimer" to="." method="_on_animation_timer_timeout"]
+[connection signal="animation_finished" from="Back" to="." method="_on_animation_animation_finished"]

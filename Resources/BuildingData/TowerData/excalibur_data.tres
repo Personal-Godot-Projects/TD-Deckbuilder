@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://c3njjcywycxxs"]
+
+[ext_resource type="Script" uid="uid://d3s2kft5vvm1w" path="res://Resources/BuildingData/TowerData/tower_data.gd" id="1_lbcmu"]
+
+[resource]
+script = ExtResource("1_lbcmu")
+damage = 4
+building_type = "Excalibur"
+description = "Calls forth a laserguided orbital strike"
+tower_range = 4

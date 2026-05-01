@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://c3dj0fwckud3f"]
+
+[ext_resource type="Texture2D" uid="uid://c5hh2w7co1hio" path="res://Assets/Test_3D_Tile.png" id="1_80xec"]
+[ext_resource type="Script" uid="uid://i2u3q7hlu1ht" path="res://Scenes/Levels/tile_base.gd" id="1_h2wmx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7dbcp"]
+atlas = ExtResource("1_80xec")
+region = Rect2(0, 0, 32, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ae3wp"]
+atlas = ExtResource("1_80xec")
+region = Rect2(32, 0, 32, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1glc"]
+atlas = ExtResource("1_80xec")
+region = Rect2(64, 0, 32, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6vgp"]
+atlas = ExtResource("1_80xec")
+region = Rect2(96, 0, 32, 31)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eve8u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7dbcp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ae3wp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1glc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e6vgp")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="TileBase" type="Node2D" unique_id=2146332484 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_h2wmx")
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1904424457]
+sprite_frames = SubResource("SpriteFrames_eve8u")
+autoplay = "default"
+offset = Vector2(0, 4.5)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=707762315]
+collision_layer = 2
+collision_mask = 16
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1170274871]
+polygon = PackedVector2Array(-16, -6, 0, -12, 16, -6, 16, 6, 0, 12, -16, 6)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

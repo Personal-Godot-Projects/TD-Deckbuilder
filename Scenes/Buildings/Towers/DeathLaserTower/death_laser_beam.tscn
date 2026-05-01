@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://6f5g3gl6e0g7"]
+
+[ext_resource type="Script" uid="uid://dabm6s3yrtdny" path="res://Scenes/Buildings/Towers/DeathLaserTower/death_laser_beam.gd" id="1_uyi51"]
+
+[sub_resource type="Curve" id="Curve_4cbpr"]
+_data = [Vector2(0, 0.75280905), -1.1009212, -1.1009212, 0, 0]
+point_count = 1
+
+[sub_resource type="Curve" id="Curve_uyi51"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1.2134832), 0.0, -2.3610492, 0, 0, Vector2(1, 0.49438208), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_8sjnw"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.1171751, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_me1tu"]
+curve = SubResource("Curve_8sjnw")
+
+[sub_resource type="Gradient" id="Gradient_lbl70"]
+colors = PackedColorArray(2.0471568, 0.9334314, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_o4r81"]
+gradient = SubResource("Gradient_lbl70")
+
+[sub_resource type="Curve" id="Curve_u7db0"]
+_data = [Vector2(0, 0.50561804), 0.0, 0.0, 0, 0, Vector2(1, 1), 1.0046816, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_btfir"]
+curve = SubResource("Curve_u7db0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ccknw"]
+particle_flag_disable_z = true
+angle_min = 137.1
+angle_max = 205.70001
+direction = Vector3(0, -1, 0)
+spread = 10.0
+initial_velocity_min = 40.0
+initial_velocity_max = 70.0
+gravity = Vector3(0, 0, 0)
+scale_min = 3.0
+scale_max = 5.0
+scale_curve = SubResource("CurveTexture_btfir")
+color_ramp = SubResource("GradientTexture1D_o4r81")
+alpha_curve = SubResource("CurveTexture_me1tu")
+
+[node name="DeathLaserBeam" type="Node2D" unique_id=1275235506 node_paths=PackedStringArray("outer_line", "inner_line", "sparks")]
+z_index = 3
+y_sort_enabled = true
+script = ExtResource("1_uyi51")
+outer_line = NodePath("OuterLine")
+inner_line = NodePath("InnerLine")
+sparks = NodePath("Sparks")
+id = 1
+
+[node name="OuterLine" type="Line2D" parent="." unique_id=639455907]
+points = PackedVector2Array(0, 0, 65, 0)
+width = 4.0
+width_curve = SubResource("Curve_4cbpr")
+default_color = Color(0.9254902, 0.34901962, 0, 1)
+end_cap_mode = 2
+
+[node name="InnerLine" type="Line2D" parent="." unique_id=1947158413]
+points = PackedVector2Array(0, 0, 65, 0)
+width = 3.0
+width_curve = SubResource("Curve_uyi51")
+default_color = Color(0, 0, 0, 1)
+begin_cap_mode = 1
+end_cap_mode = 2
+
+[node name="Sparks" type="GPUParticles2D" parent="." unique_id=285163282]
+z_index = 1
+amount = 60
+process_material = SubResource("ParticleProcessMaterial_ccknw")

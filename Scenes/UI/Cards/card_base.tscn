@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://duvqcc0h87sg4"]
+
+[ext_resource type="Script" uid="uid://bhqsw0idk84bo" path="res://Scenes/UI/Cards/card_base.gd" id="1_gpuya"]
+[ext_resource type="Texture2D" uid="uid://dn7pwymcg3le3" path="res://Assets/Test_Missile_Tower.png" id="1_uq1rq"]
+[ext_resource type="Script" uid="uid://cagcfftexul8p" path="res://Resources/BuildingData/building_data.gd" id="2_5piqq"]
+[ext_resource type="Texture2D" uid="uid://dsbgspvichoh4" path="res://Assets/Card_Base_Background.png" id="2_45apo"]
+[ext_resource type="Texture2D" uid="uid://bbqvmimfhjtco" path="res://Assets/Card_Base.png" id="2_bwymc"]
+[ext_resource type="FontFile" uid="uid://dhgkt7k4llx2m" path="res://Fonts/RasterForgeRegular-JpBgm.ttf" id="3_bwymc"]
+[ext_resource type="Resource" uid="uid://dceqogeak0o" path="res://Resources/BuildingData/TowerData/missile_data.tres" id="3_naj2m"]
+[ext_resource type="Resource" uid="uid://minskcaat87w" path="res://Resources/BuildingData/TowerData/laser_data.tres" id="4_hyd0a"]
+[ext_resource type="Resource" uid="uid://cse4mpekw6a8m" path="res://Resources/BuildingData/TowerData/thumper_data.tres" id="5_3wcp1"]
+[ext_resource type="Resource" uid="uid://c3njjcywycxxs" path="res://Resources/BuildingData/TowerData/excalibur_data.tres" id="6_wdmm0"]
+[ext_resource type="Resource" uid="uid://38a46bub1gu6" path="res://Resources/BuildingData/HarvesterData/harvester_data.tres" id="7_naj2m"]
+[ext_resource type="Shader" uid="uid://dh6ehyelujtgd" path="res://Shaders/dissolve.gdshader" id="8_3wcp1"]
+[ext_resource type="Resource" uid="uid://cegvmo2cg417m" path="res://Resources/BuildingData/TowerData/clock_data.tres" id="8_wdmm0"]
+[ext_resource type="Texture2D" uid="uid://cxx2mluhlpnm4" path="res://Shaders/dissolve_noise.tres" id="9_wdmm0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mdnos"]
+resource_local_to_scene = true
+shader = ExtResource("8_3wcp1")
+shader_parameter/dissolve_texture = ExtResource("9_wdmm0")
+shader_parameter/dissolve_value = 2.0
+shader_parameter/burn_size = 0.08
+shader_parameter/burn_color = Color(0, 0.83137256, 1, 1)
+shader_parameter/flash = 0.0
+shader_parameter/fade = 0.0
+
+[sub_resource type="Shader" id="Shader_gpuya"]
+code = "shader_type canvas_item;
+
+uniform vec4 clr : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform int type : hint_range(0, 2) = 2;
+uniform float thickness = 1.0;
+
+const vec2[8] DIRECTIONS = {
+	vec2(1.0, 0.0),
+	vec2(0.0, 1.0),
+	vec2(-1.0, 0.0),
+	vec2(0.0, -1.0),
+	vec2(1.0, 1.0),
+	vec2(-1.0, 1.0),
+	vec2(-1.0, -1.0),
+	vec2(1.0, -1.0)
+};
+
+float gtz(float input) { return max(0, sign(input)); }
+// returns 1 if input > 0, else 0
+
+float check(sampler2D tex, vec2 from, vec2 size) {
+	float result = 0.0;
+	for (int i = 0; i < 4 * type; i++) {
+		result += texture(tex, from + DIRECTIONS[i] * size * thickness).a;
+	}
+	return gtz(result);
+}
+
+void fragment() {
+	COLOR = mix(COLOR, clr, max(0, check(TEXTURE, UV, TEXTURE_PIXEL_SIZE) - gtz(COLOR.a)));
+}
+
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cx8r1"]
+resource_local_to_scene = true
+shader = SubResource("Shader_gpuya")
+shader_parameter/clr = Color(1, 0.42745098, 0.101960786, 1)
+shader_parameter/type = 0
+shader_parameter/thickness = 1.0
+
+[node name="CardBase" type="Control" unique_id=1725197050 node_paths=PackedStringArray("card_background", "building_text", "card_frame", "data_con", "card_name", "damage_spm", "building_range", "output_cap", "description")]
+custom_minimum_size = Vector2(72, 104)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 72.0
+offset_bottom = 104.0
+script = ExtResource("1_gpuya")
+card_background = NodePath("CardBackground")
+building_text = NodePath("CardBackground/Building")
+card_frame = NodePath("CardBackground/Building/CardFrame")
+building_type = null
+data = Dictionary[String, ExtResource("2_5piqq")]({
+"Clock": ExtResource("8_wdmm0"),
+"Excalibur": ExtResource("6_wdmm0"),
+"Harvester": ExtResource("7_naj2m"),
+"Laser": ExtResource("4_hyd0a"),
+"Missile": ExtResource("3_naj2m"),
+"Thumper": ExtResource("5_3wcp1")
+})
+data_con = NodePath("DataCon")
+card_name = NodePath("CardName")
+damage_spm = NodePath("DataCon/DamageSPM")
+building_range = NodePath("DataCon/Range")
+output_cap = NodePath("DataCon/OutputCap")
+description = NodePath("DataCon/MarginContainer/Description")
+
+[node name="CardBackground" type="TextureRect" parent="." unique_id=1563767026]
+material = SubResource("ShaderMaterial_mdnos")
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_45apo")
+
+[node name="Building" type="TextureRect" parent="CardBackground" unique_id=1634512448]
+use_parent_material = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 64.0
+offset_bottom = 68.0
+texture = ExtResource("1_uq1rq")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="CardFrame" type="TextureRect" parent="CardBackground/Building" unique_id=1926620227]
+material = SubResource("ShaderMaterial_cx8r1")
+layout_mode = 0
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 66.0
+offset_bottom = 98.0
+texture = ExtResource("2_bwymc")
+
+[node name="CardName" type="Label" parent="." unique_id=1421092619]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 54.0
+offset_right = 63.0
+offset_bottom = 59.0
+theme_override_fonts/font = ExtResource("3_bwymc")
+theme_override_font_sizes/font_size = 5
+text = "Missile Swarm"
+
+[node name="Label" type="Label" parent="CardName" unique_id=393052639]
+layout_mode = 0
+offset_left = -3.0
+offset_top = -36.0
+offset_right = 3.0
+offset_bottom = -30.75
+theme_override_font_sizes/font_size = 6
+text = "2"
+
+[node name="ClickArea" type="Control" parent="." unique_id=466486026]
+anchors_preset = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 71.0
+offset_bottom = 103.0
+mouse_filter = 1
+
+[node name="DataCon" type="VBoxContainer" parent="." unique_id=1978958637]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 65.0
+offset_right = 64.0
+offset_bottom = 95.0
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="DamageSPM" type="Label" parent="DataCon" unique_id=2079179102]
+custom_minimum_size = Vector2(58, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6539947, 0.72425365, 0.732259, 1)
+theme_override_font_sizes/font_size = 3
+text = "Damage: 30"
+autowrap_mode = 2
+
+[node name="Range" type="Label" parent="DataCon" unique_id=2090400789]
+custom_minimum_size = Vector2(58, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6539947, 0.72425365, 0.732259, 1)
+theme_override_font_sizes/font_size = 3
+text = "Range: 3 tiles"
+autowrap_mode = 2
+
+[node name="OutputCap" type="Label" parent="DataCon" unique_id=1046169370]
+custom_minimum_size = Vector2(58, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6539947, 0.72425365, 0.732259, 1)
+theme_override_font_sizes/font_size = 3
+text = "Range: 3 tiles"
+autowrap_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="DataCon" unique_id=1830747957]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 3
+
+[node name="Description" type="Label" parent="DataCon/MarginContainer" unique_id=1811931442]
+custom_minimum_size = Vector2(54, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.6539947, 0.72425365, 0.732259, 1)
+theme_override_constants/line_spacing = 1
+theme_override_font_sizes/font_size = 3
+text = "Fires a Barrage of homing missiles"
+autowrap_mode = 2
+
+[connection signal="gui_input" from="ClickArea" to="." method="_on_click_area_gui_input"]
+[connection signal="mouse_entered" from="ClickArea" to="." method="_on_click_area_mouse_entered"]
+[connection signal="mouse_exited" from="ClickArea" to="." method="_on_click_area_mouse_exited"]

@@ -1,0 +1,301 @@
+[gd_scene format=3 uid="uid://7cacqk41op1l"]
+
+[ext_resource type="Script" uid="uid://cdsy1viq5pyid" path="res://Scenes/Buildings/Harvesters/harvester_base.gd" id="1_eekpd"]
+[ext_resource type="Resource" uid="uid://bmupueel3ludw" path="res://Resources/Inheritance/harvester_inheritance_scaling.tres" id="2_83k77"]
+[ext_resource type="Texture2D" uid="uid://dcy7djsf5ldis" path="res://Assets/Buildings/Harvesters/Harvester_Damaged.png" id="2_le3fb"]
+[ext_resource type="Shader" uid="uid://cyclevfctmndk" path="res://Shaders/outline.gdshader" id="2_rbjup"]
+[ext_resource type="Texture2D" uid="uid://ca5a7qo5pnt4l" path="res://Assets/Buildings/Harvesters/Test_Harvester.png" id="2_sp83j"]
+[ext_resource type="Texture2D" uid="uid://u7ydsg36m8sn" path="res://Assets/Misc/Tower_Shadow.png" id="3_n2rj4"]
+[ext_resource type="PackedScene" uid="uid://b5poq0p5r0d8m" path="res://Scenes/Buildings/cable_base.tscn" id="4_f5fbv"]
+[ext_resource type="PackedScene" uid="uid://upnaoo4wsm8e" path="res://Scenes/Buildings/building_tooltip.tscn" id="7_d2sqv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d2sqv"]
+shader = ExtResource("2_rbjup")
+shader_parameter/clr = Color(1, 0.42745098, 0.101960786, 1)
+shader_parameter/type = 0
+shader_parameter/thickness = 1.0
+
+[sub_resource type="Shader" id="Shader_sp83j"]
+code = "shader_type canvas_item;
+
+uniform vec4 clr : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform int type : hint_range(0, 2) = 2;
+uniform float thickness = 1.0;
+
+const vec2[8] DIRECTIONS = {
+	vec2(1.0, 0.0),
+	vec2(0.0, 1.0),
+	vec2(-1.0, 0.0),
+	vec2(0.0, -1.0),
+	vec2(1.0, 1.0),
+	vec2(-1.0, 1.0),
+	vec2(-1.0, -1.0),
+	vec2(1.0, -1.0)
+};
+
+float gtz(float input) { return max(0, sign(input)); }
+// returns 1 if input > 0, else 0
+
+float check(sampler2D tex, vec2 from, vec2 size) {
+	float result = 0.0;
+	for (int i = 0; i < 4 * type; i++) {
+		result += texture(tex, from + DIRECTIONS[i] * size * thickness).a;
+	}
+	return gtz(result);
+}
+
+void fragment() {
+	COLOR = mix(COLOR, clr, max(0, check(TEXTURE, UV, TEXTURE_PIXEL_SIZE) - gtz(COLOR.a)));
+}
+
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f5fbv"]
+resource_local_to_scene = true
+shader = SubResource("Shader_sp83j")
+shader_parameter/clr = Color(1, 0.42745098, 0.101960786, 1)
+shader_parameter/type = 0
+shader_parameter/thickness = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hscuf"]
+atlas = ExtResource("2_le3fb")
+region = Rect2(0, 0, 30, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2rj4"]
+atlas = ExtResource("2_sp83j")
+region = Rect2(0, 0, 30, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5fbv"]
+atlas = ExtResource("2_sp83j")
+region = Rect2(30, 0, 30, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_le3fb"]
+atlas = ExtResource("2_sp83j")
+region = Rect2(60, 0, 30, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rbjup"]
+atlas = ExtResource("2_sp83j")
+region = Rect2(90, 0, 30, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2sqv"]
+atlas = ExtResource("2_sp83j")
+region = Rect2(120, 0, 30, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83k77"]
+atlas = ExtResource("2_sp83j")
+region = Rect2(150, 0, 30, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_upwes"]
+atlas = ExtResource("2_sp83j")
+region = Rect2(180, 0, 30, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_36rc2"]
+atlas = ExtResource("2_sp83j")
+region = Rect2(210, 0, 30, 54)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f5fbv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hscuf")
+}],
+"loop": true,
+"name": &"Damaged",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n2rj4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5fbv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_le3fb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rbjup")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2sqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83k77")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_upwes")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_36rc2")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_le3fb"]
+size = Vector2(32, 57)
+
+[sub_resource type="Curve" id="Curve_lssim"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.3649883, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_tam2y"]
+curve = SubResource("Curve_lssim")
+
+[sub_resource type="Gradient" id="Gradient_2drsu"]
+offsets = PackedFloat32Array(0, 0.26050422, 0.6386555)
+colors = PackedColorArray(1, 0.89471847, 0.820625, 1, 0.9999984, 0.4707623, 0.29426077, 1, 0.12955844, 0.1295585, 0.12955838, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_r4rda"]
+gradient = SubResource("Gradient_2drsu")
+
+[sub_resource type="Curve" id="Curve_k5x6k"]
+_data = [Vector2(0, 0.57303375), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_as8we"]
+curve = SubResource("Curve_k5x6k")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8jlig"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 20.0
+initial_velocity_min = 12.0
+initial_velocity_max = 19.0
+gravity = Vector3(0, 0, 0)
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_as8we")
+color_ramp = SubResource("GradientTexture1D_r4rda")
+alpha_curve = SubResource("CurveTexture_tam2y")
+
+[sub_resource type="Curve" id="Curve_le3fb"]
+_data = [Vector2(0, 0), 0.0, 3.5365849, 0, 0, Vector2(0.4896552, 0.73033714), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.3649883, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_rbjup"]
+curve = SubResource("Curve_le3fb")
+
+[sub_resource type="Gradient" id="Gradient_d2sqv"]
+offsets = PackedFloat32Array(0, 0.26050422, 0.6386555)
+colors = PackedColorArray(0.80231875, 0.8004887, 0.7955001, 1, 0.50338316, 0.48177105, 0.46315134, 1, 0.12955844, 0.1295585, 0.12955838, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_83k77"]
+gradient = SubResource("Gradient_d2sqv")
+
+[sub_resource type="Curve" id="Curve_upwes"]
+_data = [Vector2(0, 0.3146068), 0.0, 0.0, 0, 0, Vector2(1, 1), 1.3237361, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_36rc2"]
+curve = SubResource("Curve_upwes")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hscuf"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(3, 1, 1)
+direction = Vector3(0, -1, 0)
+spread = 20.0
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 0, 0)
+scale_max = 4.0
+scale_curve = SubResource("CurveTexture_36rc2")
+color_ramp = SubResource("GradientTexture1D_83k77")
+alpha_curve = SubResource("CurveTexture_rbjup")
+
+[sub_resource type="Gradient" id="Gradient_lssim"]
+offsets = PackedFloat32Array(0, 0.2857143, 0.6386555)
+colors = PackedColorArray(1, 0.89471847, 0.820625, 1, 0.45720214, 0.28102577, 0.23158428, 1, 0.12955844, 0.1295585, 0.12955838, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_tam2y"]
+gradient = SubResource("Gradient_lssim")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2drsu"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 20.0
+initial_velocity_min = 12.0
+initial_velocity_max = 19.0
+gravity = Vector3(0, 0, 0)
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_as8we")
+color_ramp = SubResource("GradientTexture1D_tam2y")
+alpha_curve = SubResource("CurveTexture_tam2y")
+
+[node name="HarvesterBase" type="StaticBody2D" unique_id=2116310630 node_paths=PackedStringArray("damaged_1", "damaged_2", "damaged_3", "main_sprite", "cbl_cover", "sprite", "cable_pos", "building_tooltip") groups=["Buildings"]]
+z_index = 1
+script = ExtResource("1_eekpd")
+damaged_1 = NodePath("DamagedParticles/Damaged1")
+damaged_2 = NodePath("DamagedParticles/Damaged2")
+damaged_3 = NodePath("DamagedParticles/Damaged3")
+main_sprite = NodePath("MainSprite")
+cbl_cover = NodePath("CableCover")
+sprite = NodePath("AnimatedSprite2D")
+cable_pos = NodePath("CablePos")
+building_tooltip = NodePath("BuildingTooltip")
+i_scaling = ExtResource("2_83k77")
+
+[node name="MainSprite" type="Sprite2D" parent="." unique_id=45933559]
+material = SubResource("ShaderMaterial_d2sqv")
+
+[node name="CableCover" type="Sprite2D" parent="." unique_id=321972245]
+z_index = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2032349675]
+material = SubResource("ShaderMaterial_f5fbv")
+sprite_frames = SubResource("SpriteFrames_f5fbv")
+animation = &"Damaged"
+autoplay = "Idle"
+offset = Vector2(0, -17)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2102173234]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1173917417]
+position = Vector2(0, -17.5)
+shape = SubResource("RectangleShape2D_le3fb")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=2105403350]
+polygon = PackedVector2Array(-10, -3, -1, -7, 1, -7, 10, -3, 10, 3, 1, 7, -1, 7, -10, 3)
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=682797562]
+z_index = -1
+position = Vector2(-0.8750005, 0)
+scale = Vector2(0.9375, 1)
+texture = ExtResource("3_n2rj4")
+offset = Vector2(2, 4)
+
+[node name="CableBase" parent="." unique_id=523987013 instance=ExtResource("4_f5fbv")]
+
+[node name="CablePos" type="Marker2D" parent="." unique_id=1384247696]
+
+[node name="DamagedParticles" type="Node2D" parent="." unique_id=832129031]
+
+[node name="Damaged1" type="GPUParticles2D" parent="DamagedParticles" unique_id=2039811030]
+position = Vector2(-12, 3)
+emitting = false
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_8jlig")
+
+[node name="Damaged3" type="GPUParticles2D" parent="DamagedParticles" unique_id=252297869]
+position = Vector2(-1, -36)
+emitting = false
+amount = 10
+lifetime = 3.0
+process_material = SubResource("ParticleProcessMaterial_hscuf")
+
+[node name="Damaged2" type="GPUParticles2D" parent="DamagedParticles" unique_id=781086018]
+position = Vector2(11, -24)
+emitting = false
+amount = 100
+process_material = SubResource("ParticleProcessMaterial_2drsu")
+
+[node name="BuildingTooltip" parent="." unique_id=1039995316 instance=ExtResource("7_d2sqv")]
+offset_left = 16.0
+offset_top = -41.0
+offset_right = 16.0
+offset_bottom = -41.0
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://f0pufxs3oulx"]
+
+[ext_resource type="Texture2D" uid="uid://b0s7rejuf53nm" path="res://Assets/Big_Tree.png" id="1_5pkr5"]
+[ext_resource type="Script" uid="uid://b350m03e0novy" path="res://Scenes/Decoration/tree_base.gd" id="1_kfdxj"]
+
+[node name="TreeBase" type="StaticBody2D" unique_id=669572193]
+script = ExtResource("1_kfdxj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1211976700]
+texture = ExtResource("1_5pkr5")
+offset = Vector2(1, -25)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1121388879]
+polygon = PackedVector2Array(-10, -3, -1, -7, 1, -7, 10, -3, 10, 3, 1, 7, -1, 7, -10, 3)
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1929221130]

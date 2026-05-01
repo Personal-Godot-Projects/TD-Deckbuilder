@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://cse4mpekw6a8m"]
+
+[ext_resource type="Script" uid="uid://d3s2kft5vvm1w" path="res://Resources/BuildingData/TowerData/tower_data.gd" id="1_0fda8"]
+
+[resource]
+script = ExtResource("1_0fda8")
+building_type = "Thumper"
+description = "Smashes the ground with incredible force"
+tower_range = 2

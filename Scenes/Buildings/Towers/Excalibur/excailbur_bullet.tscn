@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://70qqt4ra7u6p"]
+
+[ext_resource type="Script" uid="uid://bmxfuqtggxo78" path="res://Scenes/Buildings/Towers/Excalibur/excailbur_bullet.gd" id="1_b180r"]
+[ext_resource type="PackedScene" uid="uid://m0n108g5bmvy" path="res://Scenes/Buildings/Towers/Excalibur/excalibur_bullet_sword.tscn" id="2_b180r"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b180r"]
+radius = 17.142008
+
+[node name="ExcailburBullet" type="Node2D" unique_id=1714583182 node_paths=PackedStringArray("swords_con", "strike_delay", "laser")]
+z_index = 1
+y_sort_enabled = true
+script = ExtResource("1_b180r")
+swords_con = NodePath("Swords")
+strike_delay = NodePath("StrikeDelay")
+laser = NodePath("Laser")
+id = 3
+metadata/_custom_type_script = "uid://cq6uvdo4t4l78"
+
+[node name="Swords" type="Node2D" parent="." unique_id=1628616075]
+y_sort_enabled = true
+position = Vector2(0, -361)
+
+[node name="Sword" parent="Swords" unique_id=308603580 instance=ExtResource("2_b180r")]
+position = Vector2(-11, 0)
+
+[node name="Sword2" parent="Swords" unique_id=1199738066 instance=ExtResource("2_b180r")]
+position = Vector2(12, 0)
+
+[node name="Sword3" parent="Swords" unique_id=1007280801 instance=ExtResource("2_b180r")]
+position = Vector2(6, 0)
+
+[node name="Sword4" parent="Swords" unique_id=92033615 instance=ExtResource("2_b180r")]
+
+[node name="StrikeDelay" type="Timer" parent="." unique_id=1421639286]
+wait_time = 1.5
+one_shot = true
+
+[node name="Laser" type="Line2D" parent="." unique_id=434764536]
+points = PackedVector2Array(0, -362, 0, -3)
+width = 0.5
+default_color = Color(1, 0, 0, 0.37254903)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=946387061]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1060720957]
+rotation = 0.35604715
+skew = 0.858702
+shape = SubResource("CircleShape2D_b180r")
+
+[connection signal="timeout" from="StrikeDelay" to="." method="_on_strike_delay_timeout"]
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_exited" from="Hitbox" to="." method="_on_hitbox_body_exited"]

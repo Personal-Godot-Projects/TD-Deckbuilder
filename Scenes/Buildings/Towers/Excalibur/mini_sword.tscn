@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://5j1v3ioauvwq"]
+
+[ext_resource type="Script" uid="uid://ciabgd7x1sfo0" path="res://Scenes/Buildings/Towers/Excalibur/mini_sword.gd" id="1_aew32"]
+[ext_resource type="Texture2D" uid="uid://bf2n878l12wn" path="res://Assets/Excalibur_On_Hit.png" id="2_15sc0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aew32"]
+atlas = ExtResource("2_15sc0")
+region = Rect2(0, 0, 9, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15sc0"]
+atlas = ExtResource("2_15sc0")
+region = Rect2(9, 0, 9, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxguq"]
+atlas = ExtResource("2_15sc0")
+region = Rect2(18, 0, 9, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rhsim"]
+atlas = ExtResource("2_15sc0")
+region = Rect2(27, 0, 9, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_edfa8"]
+atlas = ExtResource("2_15sc0")
+region = Rect2(36, 0, 9, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5b6h"]
+atlas = ExtResource("2_15sc0")
+region = Rect2(45, 0, 9, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsoe7"]
+atlas = ExtResource("2_15sc0")
+region = Rect2(54, 0, 9, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nsbie"]
+atlas = ExtResource("2_15sc0")
+region = Rect2(63, 0, 9, 38)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_umru7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aew32")
+}],
+"loop": false,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_15sc0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxguq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rhsim")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_edfa8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5b6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsoe7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nsbie")
+}],
+"loop": false,
+"name": &"Pierce",
+"speed": 45.0
+}]
+
+[node name="MiniSword" type="Node2D" unique_id=1521278725 node_paths=PackedStringArray("sprite_2d")]
+script = ExtResource("1_aew32")
+sprite_2d = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=667632710]
+position = Vector2(0, -25)
+sprite_frames = SubResource("SpriteFrames_umru7")
+animation = &"Pierce"
+autoplay = "Idle"

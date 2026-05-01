@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b5poq0p5r0d8m"]
+
+[ext_resource type="Script" uid="uid://cd3cia1cp06ur" path="res://Scenes/Buildings/cable_base.gd" id="1_ntdlo"]
+[ext_resource type="Shader" uid="uid://876wjhm6grwl" path="res://Shaders/scrolling.gdshader" id="2_eqsm7"]
+[ext_resource type="Texture2D" uid="uid://dvmtmfrqy0ld5" path="res://Assets/Cable_Direction_Single_Sprite.png" id="3_igqtv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c4yv3"]
+shader = ExtResource("2_eqsm7")
+shader_parameter/scrolling_speed = 2.0
+
+[node name="CableBase" type="Line2D" unique_id=523987013 node_paths=PackedStringArray("cable_shadow", "cable_direction")]
+z_index = 2
+y_sort_enabled = true
+width = 1.0
+default_color = Color(0.0973408, 0.11667723, 0.1435116, 1)
+script = ExtResource("1_ntdlo")
+cable_shadow = NodePath("CableShadow")
+cable_direction = NodePath("CableDirection")
+
+[node name="CableShadow" type="Line2D" parent="." unique_id=1904044263]
+z_index = 1
+width = 1.0
+default_color = Color(0, 0, 0, 0.10980392)
+
+[node name="CableDirection" type="Line2D" parent="." unique_id=1588382286]
+z_index = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_c4yv3")
+width = 5.0
+default_color = Color(0, 0, 0, 0.10980392)
+texture = ExtResource("3_igqtv")
+texture_mode = 1

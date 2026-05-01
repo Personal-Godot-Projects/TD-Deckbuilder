@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://minskcaat87w"]
+
+[ext_resource type="Script" uid="uid://d3s2kft5vvm1w" path="res://Resources/BuildingData/TowerData/tower_data.gd" id="1_qveof"]
+
+[resource]
+script = ExtResource("1_qveof")
+damage = 8
+building_type = "Malevolent Gaze"
+description = "Unleashes a charged beam of evil "
+tower_range = 4

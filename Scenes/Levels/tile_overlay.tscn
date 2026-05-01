@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dsb3tdo1ttgfu"]
+
+[ext_resource type="Texture2D" uid="uid://d08l5c56yjrr1" path="res://Assets/Test_Tile_Overlay.png" id="1_ct1jk"]
+
+[node name="TileOverlay" type="Sprite2D" unique_id=855507955]
+position = Vector2(0, -1)
+texture = ExtResource("1_ct1jk")
+offset = Vector2(0, 1)

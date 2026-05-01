@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://csyfch8xc0sjl"]
+
+[ext_resource type="Script" uid="uid://byrmra5syp082" path="res://Scenes/Buildings/effect_container.gd" id="1_pq8n7"]
+[ext_resource type="Texture2D" uid="uid://ce8vi24erwpp2" path="res://Assets/UI/UI_Effect_Label.png" id="2_278da"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_278da"]
+
+[node name="EffectContainer" type="PanelContainer" unique_id=1738711336 node_paths=PackedStringArray("effect_name", "proc_chance", "description", "nine_patch_rect", "body_container")]
+custom_minimum_size = Vector2(0, 9)
+offset_right = 22.0
+offset_bottom = 11.0
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_278da")
+script = ExtResource("1_pq8n7")
+effect_name = NodePath("VBoxContainer/MarginContainer2/EffectName")
+proc_chance = NodePath("VBoxContainer/BodyContainer/VBoxContainer/ProcChance")
+description = NodePath("VBoxContainer/BodyContainer/VBoxContainer/Description")
+nine_patch_rect = NodePath("NinePatchRect")
+body_container = NodePath("VBoxContainer/BodyContainer")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1331387971]
+layout_mode = 2
+texture = ExtResource("2_278da")
+patch_margin_left = 10
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=255763178]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer" unique_id=73223570]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 1
+theme_override_constants/margin_bottom = 1
+
+[node name="EffectName" type="RichTextLabel" parent="VBoxContainer/MarginContainer2" unique_id=1395508929]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 4
+bbcode_enabled = true
+text = "5  lk"
+
+[node name="BodyContainer" type="MarginContainer" parent="VBoxContainer" unique_id=618916895]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/BodyContainer" unique_id=2085818241]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 2
+
+[node name="Description" type="RichTextLabel" parent="VBoxContainer/BodyContainer/VBoxContainer" unique_id=1991788893]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_vertical = 10
+mouse_filter = 2
+theme_override_constants/line_separation = 1
+theme_override_font_sizes/normal_font_size = 3
+bbcode_enabled = true
+text = "Quakes the tile beneath the target, koncking up all enemies on that tile"
+scroll_active = false
+
+[node name="ProcChance" type="RichTextLabel" parent="VBoxContainer/BodyContainer/VBoxContainer" unique_id=2058919782]
+custom_minimum_size = Vector2(0, 17)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/line_separation = 1
+theme_override_font_sizes/normal_font_size = 3
+bbcode_enabled = true
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

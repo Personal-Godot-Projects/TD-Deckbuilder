@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="HarvesterData" format=3 uid="uid://38a46bub1gu6"]
+
+[ext_resource type="Script" uid="uid://cwocwuswhw4is" path="res://Resources/BuildingData/HarvesterData/harvester_data.gd" id="1_enpnv"]
+
+[resource]
+script = ExtResource("1_enpnv")
+building_type = "Harvester"
+description = "Harvests slime from the gel-like planetary core"
+tower_range = 9

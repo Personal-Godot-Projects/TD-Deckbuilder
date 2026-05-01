@@ -1,0 +1,211 @@
+[gd_scene format=3 uid="uid://q2vn3cj6flc7"]
+
+[ext_resource type="PackedScene" uid="uid://du2eh5032rlrw" path="res://Scenes/Buildings/Towers/tower_base.tscn" id="1_l0fpv"]
+[ext_resource type="Script" uid="uid://ck13etla8p78o" path="res://Scenes/Buildings/Towers/MissileBarrageTower/missile_barrage_tower.gd" id="2_2pebm"]
+[ext_resource type="Resource" uid="uid://cv10hvhg3cw6i" path="res://Resources/Inheritance/missile_inheritance_scaling.tres" id="3_ydwjv"]
+[ext_resource type="Texture2D" uid="uid://d3qb4vw626ns2" path="res://Assets/Test_Missile_Tower_Reload.png" id="4_kkvad"]
+[ext_resource type="Texture2D" uid="uid://ba8d0nf21qot6" path="res://Assets/Missile_Tower_Cable_Cover.png" id="4_p3we2"]
+[ext_resource type="Resource" uid="uid://dceqogeak0o" path="res://Resources/BuildingData/TowerData/missile_data.tres" id="4_t0bq2"]
+
+[sub_resource type="Shader" id="Shader_jd7ro"]
+code = "shader_type canvas_item;
+
+uniform vec4 clr : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform int type : hint_range(0, 2) = 2;
+uniform float thickness = 1.0;
+
+const vec2[8] DIRECTIONS = {
+	vec2(1.0, 0.0),
+	vec2(0.0, 1.0),
+	vec2(-1.0, 0.0),
+	vec2(0.0, -1.0),
+	vec2(1.0, 1.0),
+	vec2(-1.0, 1.0),
+	vec2(-1.0, -1.0),
+	vec2(1.0, -1.0)
+};
+
+float gtz(float input) { return max(0, sign(input)); }
+// returns 1 if input > 0, else 0
+
+float check(sampler2D tex, vec2 from, vec2 size) {
+	float result = 0.0;
+	for (int i = 0; i < 4 * type; i++) {
+		result += texture(tex, from + DIRECTIONS[i] * size * thickness).a;
+	}
+	return gtz(result);
+}
+
+void fragment() {
+	COLOR = mix(COLOR, clr, max(0, check(TEXTURE, UV, TEXTURE_PIXEL_SIZE) - gtz(COLOR.a)));
+}
+
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ydwjv"]
+resource_local_to_scene = true
+shader = SubResource("Shader_jd7ro")
+shader_parameter/clr = Color(1, 0.42745098, 0.101960786, 1)
+shader_parameter/type = 0
+shader_parameter/thickness = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p3we2"]
+atlas = ExtResource("4_kkvad")
+region = Rect2(0, 0, 34, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7gewk"]
+atlas = ExtResource("4_kkvad")
+region = Rect2(34, 0, 34, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hrnvi"]
+atlas = ExtResource("4_kkvad")
+region = Rect2(68, 0, 34, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekabg"]
+atlas = ExtResource("4_kkvad")
+region = Rect2(102, 0, 34, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t84jd"]
+atlas = ExtResource("4_kkvad")
+region = Rect2(136, 0, 34, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ixhdk"]
+atlas = ExtResource("4_kkvad")
+region = Rect2(170, 0, 34, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pr2is"]
+atlas = ExtResource("4_kkvad")
+region = Rect2(204, 0, 34, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejh5c"]
+atlas = ExtResource("4_kkvad")
+region = Rect2(238, 0, 34, 54)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kkvad"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p3we2")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7gewk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hrnvi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekabg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t84jd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ixhdk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pr2is")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ejh5c")
+}],
+"loop": false,
+"name": &"Reload",
+"speed": 7.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ydwjv"]
+atlas = ExtResource("4_p3we2")
+region = Rect2(0, 0, 32, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lsvme"]
+atlas = ExtResource("4_p3we2")
+region = Rect2(32, 0, 32, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_emdg4"]
+atlas = ExtResource("4_p3we2")
+region = Rect2(64, 0, 32, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vf58e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ydwjv")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lsvme")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_emdg4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_emdg4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_emdg4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_emdg4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_emdg4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lsvme")
+}],
+"loop": false,
+"name": &"Reload",
+"speed": 7.0
+}]
+
+[node name="MissileBarrageTower" unique_id=1146976328 node_paths=PackedStringArray("spawn_points_con") instance=ExtResource("1_l0fpv")]
+script = ExtResource("2_2pebm")
+spawn_points_con = NodePath("SpawnPoints")
+i_scaling = ExtResource("3_ydwjv")
+data_res = ExtResource("4_t0bq2")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1394814693]
+material = SubResource("ShaderMaterial_ydwjv")
+sprite_frames = SubResource("SpriteFrames_kkvad")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="CableCover" parent="." index="1" unique_id=1725299120]
+position = Vector2(0, -32)
+sprite_frames = SubResource("SpriteFrames_vf58e")
+autoplay = "Idle"
+
+[node name="SpawnPoints" type="Node2D" parent="." index="3" unique_id=565330064]
+
+[node name="Spawn1" type="Marker2D" parent="SpawnPoints" index="0" unique_id=88168310]
+position = Vector2(-8.5, -39)
+
+[node name="Spawn2" type="Marker2D" parent="SpawnPoints" index="1" unique_id=408116768]
+position = Vector2(8.5, -39)
+
+[node name="Spawn3" type="Marker2D" parent="SpawnPoints" index="2" unique_id=375825248]
+position = Vector2(-12.5, -36)
+
+[node name="Spawn4" type="Marker2D" parent="SpawnPoints" index="3" unique_id=1110865061]
+position = Vector2(12.5, -36)
+
+[node name="Spawn5" type="Marker2D" parent="SpawnPoints" index="4" unique_id=404711571]
+position = Vector2(-8.5, -33)
+
+[node name="Spawn6" type="Marker2D" parent="SpawnPoints" index="5" unique_id=1795297454]
+position = Vector2(8.5, -33)
+
+[node name="Cooldown" parent="." index="4" unique_id=1565982177]
+wait_time = 2.0
+
+[node name="CablePos" parent="." index="8" unique_id=604373754]
+position = Vector2(0, -31)

@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://dy8qehw2wib04"]
+
+[ext_resource type="Script" uid="uid://dhkea5ub5myg2" path="res://Scenes/UI/ui_layer.gd" id="1_ea338"]
+[ext_resource type="PackedScene" uid="uid://duvqcc0h87sg4" path="res://Scenes/UI/Cards/card_base.tscn" id="2_64lrw"]
+[ext_resource type="Script" uid="uid://dtojscmo6ilf8" path="res://Scenes/UI/Cards/card_manager.gd" id="2_vvn4m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ea338"]
+bg_color = Color(0.09605456, 0.13841805, 0.17693731, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_64lrw"]
+bg_color = Color(0.30245304, 0.69338197, 0.4259552, 1)
+
+[node name="UILayer" type="CanvasLayer" unique_id=1794313738 node_paths=PackedStringArray("spm_bar", "spm_label")]
+script = ExtResource("1_ea338")
+spm_bar = NodePath("Control/SPMBar")
+spm_label = NodePath("Control/SPMBar/Label")
+
+[node name="Control" type="Control" parent="." unique_id=1568277361]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="SPMBar" type="ProgressBar" parent="Control" unique_id=1924684279]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = 19.0
+offset_right = 80.0
+offset_bottom = 27.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ea338")
+theme_override_styles/fill = SubResource("StyleBoxFlat_64lrw")
+value = 42.93
+show_percentage = false
+
+[node name="Label" type="Label" parent="Control/SPMBar" unique_id=781735067]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = -14.0
+offset_right = 80.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 10
+text = "SPM: 30"
+horizontal_alignment = 1
+
+[node name="CardManager" type="Control" parent="Control" unique_id=1729700708]
+layout_mode = 1
+anchor_right = 1.013
+anchor_bottom = 1.0
+offset_top = 248.0
+offset_right = -8.320007
+mouse_filter = 2
+script = ExtResource("2_vvn4m")
+
+[node name="CardBase" parent="Control/CardManager" unique_id=1725197050 instance=ExtResource("2_64lrw")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 132.0
+offset_right = 204.0
+offset_bottom = 104.0
+grow_horizontal = 1
+size_flags_vertical = 0
+building_type = "Missile"
+
+[node name="CardBase2" parent="Control/CardManager" unique_id=1042808230 instance=ExtResource("2_64lrw")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 208.0
+offset_right = 280.0
+offset_bottom = 104.0
+grow_horizontal = 1
+building_type = "Laser"
+
+[node name="CardBase3" parent="Control/CardManager" unique_id=1502337886 instance=ExtResource("2_64lrw")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 284.0
+offset_right = 356.0
+offset_bottom = 104.0
+grow_horizontal = 1
+building_type = "Thumper"
+
+[node name="CardBase4" parent="Control/CardManager" unique_id=738119858 instance=ExtResource("2_64lrw")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 360.0
+offset_right = 432.0
+offset_bottom = 104.0
+grow_horizontal = 1
+building_type = "Excalibur"
+
+[node name="CardBase5" parent="Control/CardManager" unique_id=961211065 instance=ExtResource("2_64lrw")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 436.0
+offset_right = 508.0
+offset_bottom = 104.0
+grow_horizontal = 1
+building_type = "Harvester"
